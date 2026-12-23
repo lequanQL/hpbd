@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="A birthday film in two chapters: a year of bright milestones, an unexpected turn, and the courage to begin again.">
+  <title>A Year in Bloom — A Birthday Film</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+      color: #f2eee6;
+      background: #111110;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --ink: #f2eee6;
+      --muted: #99958d;
+      --paper: #111110;
+      --gold: #c79748;
+      --line: #35332f;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% 48%, #242320 0, #151514 54%, #10100f 100%),
+        var(--paper);
+    }
+
+    button { font: inherit; }
+
+    .birthday-gate {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(ellipse at 50% 45%, #17161455 0, #11111088 58%, #090908a8 100%);
+      -webkit-backdrop-filter: blur(12px) brightness(.58);
+      backdrop-filter: blur(12px) brightness(.58);
+      opacity: 1;
+      transition: opacity .9s ease, visibility .9s ease;
+    }
+
+    .birthday-gate[hidden] { display: none; }
+    .birthday-gate.is-unlocked { visibility: hidden; opacity: 0; pointer-events: none; }
+
+    .gate-card {
+      width: min(100%, 440px);
+      padding: clamp(29px, 6vw, 52px);
+      border: 1px solid #cdb78178;
+      outline: 1px solid #cdb78138;
+      outline-offset: 7px;
+      background: #111110dd;
+      box-shadow: 0 24px 80px #0008;
+      color: #f5f0e5;
+      text-align: center;
+    }
+
+    .gate-star {
+      display: block;
+      margin-bottom: 14px;
+      color: #dfbd7d;
+      font-family: var(--serif);
+      font-size: 21px;
+    }
+
+    .gate-kicker {
+      margin: 0 0 13px;
+      color: #d7bc88;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .gate-card h1 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(28px, 5vw, 39px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+    }
+
+    .gate-copy {
+      margin: 0 auto 23px;
+      color: #c7c1b6;
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .gate-form { display: grid; gap: 10px; text-align: left; }
+
+    .gate-label {
+      color: #e4dccb;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .gate-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 13px;
+      border: 1px solid #625a4a;
+      border-radius: 2px;
+      background: #191816;
+      color: #fffdf8;
+      font-size: 16px;
+      letter-spacing: .22em;
+      text-align: center;
+    }
+
+    .gate-input::placeholder { color: #777168; opacity: 1; }
+    .gate-input[aria-invalid="true"] { border-color: #bd796f; }
+
+    .gate-hint {
+      margin: 1px 0 5px;
+      color: #928b7f;
+      font-family: var(--serif);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .gate-error {
+      margin: 3px 0 0;
+      color: #e6aaa1;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .page {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+      flex-direction: column;
+      padding: 15px clamp(14px, 3vw, 42px) 17px;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #e6e1d7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .wordmark-mark {
+      display: inline-grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border: 1px solid #8e744c;
+      border-radius: 50%;
+      color: #d3b77f;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .masthead-note {
+      color: #8d8981;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .film {
+      display: flex;
+      width: 100%;
+      min-height: 0;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .film-frame {
+      width: min(100%, 140vh);
+      margin: 0 auto;
+      padding: 5px;
+      border: 1px solid #393733;
+      background: #0c0c0b;
+      box-shadow: 0 20px 70px #0008;
+    }
+
+    .video-stage {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #080808;
+    }
+
+    .video-stage video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #161615;
+      opacity: 1;
+      transition: opacity 1s ease;
+    }
+
+    .video-stage video.is-dimming { opacity: 0; }
+
+    .start-overlay {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 45%, #1c1b19 0, #111110 65%, #090908 100%);
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .start-overlay.is-visible {
+      pointer-events: none;
+      opacity: 1;
+    }
+
+    .opening-card {
+      width: min(calc(100% - 38px), 620px);
+      padding: clamp(25px, 5vw, 49px) clamp(22px, 6vw, 64px);
+      border: 1px solid #cdb78178;
+      outline: 1px solid #cdb78138;
+      outline-offset: 7px;
+      background: #111110;
+      color: #f5f0e5;
+      text-align: center;
+      pointer-events: auto;
+    }
+
+    .opening-star {
+      display: block;
+      margin-bottom: 13px;
+      color: #dfbd7d;
+      font-family: var(--serif);
+      font-size: 20px;
+    }
+
+    .opening-label {
+      margin: 0 0 14px;
+      color: #d7bc88;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .opening-card h2 {
+      margin: 0 0 15px;
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 43px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.13;
+    }
+
+    .opening-copy {
+      max-width: 440px;
+      margin: 0 auto;
+      color: #d1cdc3;
+      font-family: var(--serif);
+      font-size: clamp(14px, 1.8vw, 17px);
+      line-height: 1.7;
+    }
+
+    .opening-copy p { margin: 4px 0; }
+
+    .stagger-line {
+      display: block;
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(2px);
+    }
+
+    .start-overlay.is-visible .stagger-line,
+    .transition.is-visible .stagger-line {
+      animation: line-in .95s cubic-bezier(.2, .7, .2, 1) both;
+      animation-delay: calc(var(--line, 0) * .68s + .2s);
+    }
+
+    @keyframes line-in {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .start-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 21px;
+      padding: 12px 18px;
+      border: 1px solid #ffffff72;
+      border-radius: 2px;
+      background: #25231f;
+      color: #fffdf8;
+      cursor: pointer;
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .start-button:hover {
+      transform: translateY(-2px);
+      background: #38342b;
+    }
+
+    .play-icon {
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 8px solid #e6c27f;
+    }
+
+    .transition {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 44%, #242320f2 0, #141413fa 67%),
+        #141413;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1.7s ease, visibility 1.7s;
+    }
+
+    .transition[hidden] { display: none; }
+    .transition.is-visible { opacity: 1; visibility: visible; }
+    .transition.is-leaving { opacity: 0; visibility: hidden; }
+
+    .interlude-card {
+      width: min(100%, 590px);
+      padding: clamp(24px, 5vw, 49px) clamp(22px, 6vw, 64px);
+      border: 1px solid #d0bd9670;
+      outline: 1px solid #d0bd9633;
+      outline-offset: 7px;
+      color: #f6f0e2;
+      text-align: center;
+      transform: translateY(12px);
+      transition: transform 1s ease;
+    }
+
+    .transition.is-visible .interlude-card { transform: translateY(0); }
+
+    .interlude-star {
+      display: block;
+      margin-bottom: 16px;
+      color: #dfbd7d;
+      font-family: var(--serif);
+      font-size: 20px;
+    }
+
+    .interlude-label {
+      margin: 0 0 13px;
+      color: #d7bc88;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .interlude-card h2 {
+      margin: 0 0 16px;
+      font-family: var(--serif);
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.13;
+    }
+
+    .interlude-card .story-line {
+      max-width: 420px;
+      margin: 0 auto;
+      color: #d1cdc3;
+      font-family: var(--serif);
+      font-size: clamp(14px, 1.8vw, 17px);
+      line-height: 1.75;
+    }
+
+    .skip-interlude {
+      position: absolute;
+      z-index: 1;
+      right: clamp(12px, 2vw, 24px);
+      bottom: clamp(12px, 2vw, 22px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1px solid #cdb78170;
+      border-radius: 2px;
+      background: #111110d9;
+      color: #d8c49b;
+      cursor: pointer;
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: .8;
+      transition: background .2s ease, color .2s ease, opacity .2s ease;
+    }
+
+    .skip-interlude:hover {
+      background: #29261f;
+      color: #fff5dc;
+      opacity: 1;
+    }
+
+    .birthday-finale {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      display: grid;
+      overflow: hidden;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 48%, #161a2b 0, #090a12 70%, #050609 100%);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1.2s ease, visibility 1.2s;
+    }
+
+    .birthday-finale[hidden] { display: none; }
+    .birthday-finale.is-visible { opacity: 1; visibility: visible; }
+
+    .fireworks-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .finale-content {
+      position: relative;
+      z-index: 1;
+      padding: 28px;
+      color: #fffaf0;
+      text-align: center;
+      text-shadow: 0 2px 20px #000b, 0 0 34px #ffd6a055;
+      transform: translateY(10px);
+      transition: transform 1.2s ease;
+    }
+
+    .birthday-finale.is-visible .finale-content { transform: translateY(0); }
+
+    .finale-kicker {
+      margin: 0 0 14px;
+      color: #f1cf8a;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .finale-content h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(20px, 5vw, 64px);
+      font-weight: 400;
+      letter-spacing: .015em;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .finale-content h2 span { display: block; }
+
+    .finale-content h2 .finale-name {
+      margin-top: .08em;
+      color: #ffd789;
+      text-shadow: 0 0 10px #fff2aa, 0 0 24px #ffc14d, 0 0 46px #ff813b;
+      animation: name-glow 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes name-glow {
+      from {
+        opacity: .84;
+        filter: brightness(.9);
+        text-shadow: 0 0 8px #fff2aa, 0 0 20px #ffc14d, 0 0 36px #ff813b;
+      }
+      to {
+        opacity: 1;
+        filter: brightness(1.3);
+        text-shadow: 0 0 14px #fff7cd, 0 0 32px #ffc14d, 0 0 58px #ff813b;
+      }
+    }
+
+    .finale-note {
+      margin: 17px 0 0;
+      color: #e2d9c8;
+      font-family: var(--serif);
+      font-size: clamp(14px, 2vw, 19px);
+      font-style: italic;
+    }
+
+    .chapter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 13px 5px 9px;
+    }
+
+    .chapter-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .chapter-number {
+      color: #c6a366;
+      font-family: var(--serif);
+      font-size: 14px;
+    }
+
+    .chapter-title {
+      overflow: hidden;
+      color: #e2ddd4;
+      font-family: var(--serif);
+      font-size: 16px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chapter-time {
+      flex: 0 0 auto;
+      color: #8d8981;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .chapter-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chapter-tab {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 54px;
+      padding: 8px 14px;
+      border: 0;
+      background: transparent;
+      color: #aaa59b;
+      cursor: pointer;
+      text-align: left;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .chapter-tab + .chapter-tab { border-left: 1px solid var(--line); }
+    .chapter-tab:hover { background: #22211f; color: var(--ink); }
+    .chapter-tab[aria-current="step"] { background: #201f1d; color: var(--ink); }
+
+    .tab-index {
+      color: #c6a366;
+      font-family: var(--serif);
+      font-size: 13px;
+    }
+
+    .tab-copy { display: grid; gap: 4px; }
+    .tab-name { font-family: var(--serif); font-size: 14px; }
+    .tab-caption {
+      color: #8d8981;
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .closing-note {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 10px;
+      color: #77736b;
+      font-family: var(--serif);
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .playback-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    :focus-visible {
+      outline: 2px solid #a77c43;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 700px) {
+      .page { padding-top: 11px; }
+      .chapter-bar { padding-top: 10px; }
+      .chapter-tab { min-height: 48px; gap: 9px; padding: 8px 10px; }
+    }
+
+    @media (max-width: 430px) {
+      .masthead-note { font-size: 9px; }
+      .chapter-time { font-size: 8px; letter-spacing: .08em; }
+      .tab-name { font-size: 12px; }
+      .tab-caption { font-size: 8px; }
+      .closing-note { font-size: 11px; }
+      .closing-note span:last-child { text-align: right; }
+      .opening-card { width: calc(100% - 24px); padding: 24px 20px; }
+      .interlude-card { padding: 23px 20px; }
+      .interlude-card .story-line { font-size: 13px; line-height: 1.55; }
+      .skip-interlude { padding: 7px 9px; font-size: 8px; }
+    }
+
+    @media (max-aspect-ratio: 3 / 4) {
+      .video-stage {
+        height: min(62svh, 540px);
+        aspect-ratio: auto;
+      }
+    }
+
+    @media (max-height: 600px) and (min-width: 600px) {
+      .video-stage { width: min(100%, 100vh); }
+      .page { padding-top: 8px; padding-bottom: 8px; }
+      .chapter-bar { padding-top: 6px; padding-bottom: 5px; }
+      .chapter-tab { min-height: 40px; }
+      .opening-card { padding: 10px 18px; }
+      .opening-star { margin-bottom: 4px; }
+      .opening-label { margin-bottom: 4px; }
+      .opening-card h2 { margin-bottom: 6px; font-size: 24px; line-height: 1; }
+      .opening-copy { font-size: 12px; line-height: 1.3; }
+      .opening-copy p { margin: 2px 0; }
+      .start-button { margin-top: 8px; padding: 8px 14px; }
+      .interlude-card { padding: 12px 20px; }
+      .interlude-star { margin-bottom: 6px; }
+      .interlude-label { margin-bottom: 4px; }
+      .interlude-card h2 { margin-bottom: 6px; font-size: 24px; line-height: 1; }
+      .interlude-card .story-line { font-size: 12px; line-height: 1.35; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="birthday-gate" id="birthday-gate" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <span class="gate-star" aria-hidden="true">✦</span>
+      <p class="gate-kicker">A little birthday secret</p>
+      <h1 id="gate-title">Before the story begins</h1>
+      <p class="gate-copy">Guess the date that starts your next trip around the sun.</p>
+      <div class="gate-form">
+        <label class="gate-label" for="birthday-code">Birthday code</label>
+        <input class="gate-input" id="birthday-code" type="password" inputmode="numeric" maxlength="4" placeholder="DDMM" autocomplete="off" aria-describedby="gate-hint gate-error">
+        <p class="gate-hint" id="gate-hint">Hint: day first, then month.</p>
+        <p class="gate-error" id="gate-error" role="status" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <main class="page" id="film-page" inert aria-hidden="true">
+    <header class="masthead">
+      <a class="wordmark" href="#" aria-label="A Year in Bloom home">
+        <span class="wordmark-mark" aria-hidden="true">✦</span>
+        <span>A Year in Bloom</span>
+      </a>
+      <span class="masthead-note">A birthday film in two chapters</span>
+    </header>
+
+    <section class="film" aria-label="Birthday film player">
+      <div class="film-frame">
+        <div class="video-stage">
+          <video id="film-video" controls playsinline preload="none" aria-label="Birthday film, chapter one">
+            <source src="products/clip1.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+          </video>
+
+          <div class="start-overlay is-visible" id="start-overlay" aria-labelledby="opening-title">
+            <div class="opening-card">
+              <span class="opening-star stagger-line" style="--line: 0" aria-hidden="true">✦</span>
+              <p class="opening-label stagger-line" style="--line: 0">A birthday story in two chapters</p>
+              <h2 id="opening-title">
+                <span class="stagger-line" style="--line: 1">A year of</span>
+                <span class="stagger-line" style="--line: 2">becoming.</span>
+              </h2>
+              <div class="opening-copy">
+                <p class="stagger-line" style="--line: 3">It began with milestones, laughter, and new possibilities.</p>
+                <p class="stagger-line" style="--line: 4">Then came an unexpected turn—and the courage to begin again.</p>
+              </div>
+              <button class="start-button stagger-line" id="start-button" style="--line: 5" type="button">
+                <span class="play-icon" aria-hidden="true"></span>
+                <span>Begin chapter one</span>
+              </button>
+            </div>
+          </div>
+
+          <section class="transition" id="transition" aria-labelledby="interlude-title" aria-hidden="true" hidden>
+            <div class="interlude-card">
+              <span class="interlude-star stagger-line" style="--line: 0" aria-hidden="true">✦</span>
+              <p class="interlude-label stagger-line" style="--line: 0">Between chapters</p>
+              <h2 id="interlude-title">
+                <span class="stagger-line" style="--line: 1">And then,</span>
+                <span class="stagger-line" style="--line: 2">the story changed.</span>
+              </h2>
+              <p class="story-line stagger-line" style="--line: 3">A layoff brought a quieter, uncertain chapter.</p>
+              <p class="story-line stagger-line" style="--line: 4">But it could not erase what you had built—or who you are.</p>
+              <p class="story-line stagger-line" style="--line: 5">With love beside you, you kept learning and found your way forward.</p>
+              <p class="story-line stagger-line" style="--line: 6">A new beginning was waiting.</p>
+            </div>
+            <button class="skip-interlude" id="skip-interlude" type="button">
+              <span>Skip to chapter 2</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </section>
+
+          <section class="birthday-finale" id="birthday-finale" aria-labelledby="finale-message" aria-hidden="true" hidden>
+            <canvas class="fireworks-canvas" id="fireworks-canvas" aria-hidden="true"></canvas>
+            <div class="finale-content">
+              <p class="finale-kicker">For your next year</p>
+              <h2 id="finale-message">
+                <span>HAPPY BIRTHDAY MY BBI</span>
+                <span class="finale-name">ANH VY</span>
+              </h2>
+              <p class="finale-note">This year was a story of courage and becoming.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="chapter-bar">
+        <div class="chapter-meta" aria-live="polite">
+          <span class="chapter-number" id="chapter-number">01</span>
+          <span class="chapter-title" id="chapter-title">A bright beginning</span>
+        </div>
+        <span class="chapter-time">Two chapters · 1 min 15 sec</span>
+      </div>
+
+      <nav class="chapter-tabs" aria-label="Choose a chapter">
+        <button class="chapter-tab" type="button" data-chapter="1" aria-current="step">
+          <span class="tab-index">01</span>
+          <span class="tab-copy">
+            <span class="tab-name">A bright beginning</span>
+            <span class="tab-caption">Milestones · joy · team</span>
+          </span>
+        </button>
+        <button class="chapter-tab" type="button" data-chapter="2">
+          <span class="tab-index">02</span>
+          <span class="tab-copy">
+            <span class="tab-name">A new beginning</span>
+            <span class="tab-caption">Support · growth · birthday</span>
+          </span>
+        </button>
+      </nav>
+      <p class="playback-status" id="playback-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="closing-note">
+      <span>For every version of you—and every one still to come.</span>
+      <span>Made with love, for your birthday</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const birthdayCode = "2412";
+      const gate = document.getElementById("birthday-gate");
+      const gateInput = document.getElementById("birthday-code");
+      const gateError = document.getElementById("gate-error");
+      const filmPage = document.getElementById("film-page");
+
+      function unlockFilm() {
+        gateError.hidden = true;
+        gateInput.removeAttribute("aria-invalid");
+        gateInput.blur();
+        gate.setAttribute("aria-hidden", "true");
+        gate.classList.add("is-unlocked");
+        window.setTimeout(() => {
+          gate.hidden = true;
+          filmPage.removeAttribute("inert");
+          filmPage.removeAttribute("aria-hidden");
+          document.getElementById("start-button").focus();
+        }, 900);
+      }
+
+      function checkBirthdayCode() {
+        const enteredCode = gateInput.value.replace(/\D/g, "");
+        if (enteredCode === birthdayCode) {
+          unlockFilm();
+          return;
+        }
+
+        gateError.textContent = "Not quite—try another four digits.";
+        gateError.hidden = false;
+        gateInput.setAttribute("aria-invalid", "true");
+      }
+
+      gateInput.addEventListener("input", () => {
+        gateError.hidden = true;
+        gateInput.removeAttribute("aria-invalid");
+        if (gateInput.value.length === 4) checkBirthdayCode();
+      });
+
+      gateInput.focus();
+
+      const chapters = {
+        1: {
+          src: "products/clip1.mp4",
+          title: "A bright beginning",
+          ariaLabel: "Birthday film, chapter one"
+        },
+        2: {
+          src: "products/clip2.mp4",
+          title: "A new beginning",
+          ariaLabel: "Birthday film, chapter two"
+        }
+      };
+
+      const video = document.getElementById("film-video");
+      const transition = document.getElementById("transition");
+      const skipInterlude = document.getElementById("skip-interlude");
+      const finale = document.getElementById("birthday-finale");
+      const fireworksCanvas = document.getElementById("fireworks-canvas");
+      const startOverlay = document.getElementById("start-overlay");
+      const startButton = document.getElementById("start-button");
+      const chapterNumber = document.getElementById("chapter-number");
+      const chapterTitle = document.getElementById("chapter-title");
+      const status = document.getElementById("playback-status");
+      const chapterTabs = [...document.querySelectorAll(".chapter-tab")];
+      let activeChapter = 1;
+      let advanceTimer;
+      let switchTimer;
+      let fireworksContext;
+      let fireworksFrame = 0;
+      let fireworksWidth = 0;
+      let fireworksHeight = 0;
+      let lastFireworkBurst = 0;
+      let lastFireworkFrame = 0;
+      const fireworkParticles = [];
+
+      function updateChapter(chapter) {
+        activeChapter = chapter;
+        chapterNumber.textContent = String(chapter).padStart(2, "0");
+        chapterTitle.textContent = chapters[chapter].title;
+        video.setAttribute("aria-label", chapters[chapter].ariaLabel);
+        chapterTabs.forEach((tab) => {
+          if (Number(tab.dataset.chapter) === chapter) {
+            tab.setAttribute("aria-current", "step");
+          } else {
+            tab.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      function showPlayButton() {
+        startButton.lastElementChild.textContent = `Play chapter ${activeChapter}`;
+        startOverlay.hidden = false;
+        startOverlay.classList.remove("is-leaving");
+        startOverlay.classList.add("is-visible");
+      }
+
+      function requestPlayback() {
+        const playRequest = video.play();
+        if (playRequest && typeof playRequest.catch === "function") {
+          playRequest.catch(() => {
+            showPlayButton();
+            status.textContent = `Chapter ${activeChapter} is ready. Press play to continue.`;
+          });
+        }
+      }
+
+      function hideTransition() {
+        transition.classList.remove("is-visible");
+        transition.classList.add("is-leaving");
+        window.setTimeout(() => {
+          transition.hidden = true;
+          transition.classList.remove("is-leaving");
+          transition.setAttribute("aria-hidden", "true");
+        }, 1700);
+      }
+
+      function resizeFireworks() {
+        const bounds = fireworksCanvas.getBoundingClientRect();
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        fireworksWidth = bounds.width;
+        fireworksHeight = bounds.height;
+        fireworksCanvas.width = Math.max(1, Math.round(fireworksWidth * pixelRatio));
+        fireworksCanvas.height = Math.max(1, Math.round(fireworksHeight * pixelRatio));
+        fireworksContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      }
+
+      function createFireworkBurst() {
+        const hue = Math.floor(Math.random() * 360);
+        const x = 20 + Math.random() * Math.max(1, fireworksWidth - 40);
+        const y = fireworksHeight * (.15 + Math.random() * .52);
+
+        for (let i = 0; i < 64; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * 4.8;
+          fireworkParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            hue: (hue + Math.random() * 34) % 360,
+            life: 1,
+            decay: .008 + Math.random() * .009,
+            size: 2 + Math.random() * 2.2,
+            twinklePhase: Math.random() * Math.PI * 2,
+            twinkleRate: .18 + Math.random() * .08
+          });
+        }
+      }
+
+      function drawFireworkParticles(advance, step) {
+        fireworksContext.clearRect(0, 0, fireworksWidth, fireworksHeight);
+
+        for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+          const particle = fireworkParticles[i];
+          if (advance) {
+            particle.x += particle.vx * step;
+            particle.y += particle.vy * step;
+            particle.vy += .035 * step;
+            particle.life -= particle.decay * step;
+            particle.twinklePhase += particle.twinkleRate * step;
+          }
+
+          if (particle.life <= 0) {
+            fireworkParticles.splice(i, 1);
+            continue;
+          }
+
+          const twinkle = .22 + .78 * Math.max(0, Math.sin(particle.twinklePhase));
+          fireworksContext.globalAlpha = particle.life * twinkle;
+          fireworksContext.fillStyle = `hsl(${particle.hue} 100% 75%)`;
+          fireworksContext.shadowColor = fireworksContext.fillStyle;
+          fireworksContext.shadowBlur = 16 + particle.size * 2;
+          fireworksContext.beginPath();
+          fireworksContext.arc(particle.x, particle.y, particle.size * (.72 + twinkle * .28), 0, Math.PI * 2);
+          fireworksContext.fill();
+          fireworksContext.shadowBlur = 0;
+          fireworksContext.fillStyle = "#fff8d8";
+          fireworksContext.beginPath();
+          fireworksContext.arc(particle.x, particle.y, particle.size * (.2 + twinkle * .22), 0, Math.PI * 2);
+          fireworksContext.fill();
+        }
+
+        fireworksContext.globalAlpha = 1;
+        fireworksContext.shadowBlur = 0;
+      }
+
+      function animateFireworks(timestamp) {
+        if (timestamp - lastFireworkBurst > 700) {
+          createFireworkBurst();
+          lastFireworkBurst = timestamp;
+        }
+
+        const step = lastFireworkFrame
+          ? Math.min((timestamp - lastFireworkFrame) / 16.67, 2)
+          : 1;
+        lastFireworkFrame = timestamp;
+        drawFireworkParticles(true, step);
+        fireworksFrame = requestAnimationFrame(animateFireworks);
+      }
+
+      function startFireworks() {
+        fireworksContext = fireworksCanvas.getContext("2d");
+        if (!fireworksContext) {
+          status.textContent = "The birthday message is ready, but fireworks are unavailable in this browser.";
+          return;
+        }
+
+        resizeFireworks();
+        window.addEventListener("resize", resizeFireworks);
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) {
+          for (let i = 0; i < 7; i++) createFireworkBurst();
+          drawFireworkParticles(false, 1);
+          return;
+        }
+
+        lastFireworkBurst = 0;
+        lastFireworkFrame = 0;
+        fireworksFrame = requestAnimationFrame(animateFireworks);
+      }
+
+      function stopFireworks() {
+        if (fireworksFrame) cancelAnimationFrame(fireworksFrame);
+        fireworksFrame = 0;
+        fireworkParticles.length = 0;
+        window.removeEventListener("resize", resizeFireworks);
+        if (fireworksContext) {
+          fireworksContext.clearRect(0, 0, fireworksWidth, fireworksHeight);
+        }
+      }
+
+      function showBirthdayFinale() {
+        finale.hidden = false;
+        finale.setAttribute("aria-hidden", "false");
+        requestAnimationFrame(() => finale.classList.add("is-visible"));
+        startFireworks();
+      }
+
+      function hideBirthdayFinale() {
+        finale.classList.remove("is-visible");
+        finale.hidden = true;
+        finale.setAttribute("aria-hidden", "true");
+        stopFireworks();
+      }
+
+      function selectChapter(chapter, shouldPlay) {
+        window.clearTimeout(advanceTimer);
+        window.clearTimeout(switchTimer);
+        hideBirthdayFinale();
+
+        const wasTransitioning = !transition.hidden;
+        if (wasTransitioning) hideTransition();
+        startOverlay.classList.remove("is-visible");
+        startOverlay.classList.add("is-leaving");
+        video.pause();
+        video.classList.add("is-dimming");
+
+        switchTimer = window.setTimeout(() => {
+          updateChapter(chapter);
+          const nextSource = chapters[chapter].src;
+          if (video.getAttribute("src") !== nextSource) {
+            video.src = nextSource;
+          }
+          video.load();
+          video.currentTime = 0;
+          video.classList.remove("is-dimming");
+          startOverlay.classList.remove("is-leaving");
+
+          if (shouldPlay) {
+            requestPlayback();
+          } else {
+            showPlayButton();
+          }
+        }, wasTransitioning ? 1700 : 500);
+      }
+
+      function showInterlude() {
+        video.classList.add("is-dimming");
+        transition.hidden = false;
+        transition.setAttribute("aria-hidden", "false");
+        requestAnimationFrame(() => transition.classList.add("is-visible"));
+        status.textContent = "Chapter one is complete. A new beginning is next.";
+        advanceTimer = window.setTimeout(() => selectChapter(2, true), 14500);
+      }
+
+      startButton.addEventListener("click", () => {
+        if (video.readyState === 0) video.load();
+        if (video.ended) video.currentTime = 0;
+        startOverlay.classList.remove("is-visible");
+        startOverlay.classList.add("is-leaving");
+        status.textContent = `Playing chapter ${activeChapter}.`;
+        requestPlayback();
+      });
+
+      skipInterlude.addEventListener("click", () => selectChapter(2, true));
+
+      chapterTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const chapter = Number(tab.dataset.chapter);
+          selectChapter(chapter, true);
+        });
+      });
+
+      video.addEventListener("play", () => {
+        startOverlay.classList.remove("is-visible");
+        startOverlay.classList.add("is-leaving");
+      });
+
+      video.addEventListener("playing", () => {
+        status.textContent = `Playing chapter ${activeChapter}.`;
+      });
+
+      video.addEventListener("ended", () => {
+        if (activeChapter === 1) {
+          showInterlude();
+        } else {
+          status.textContent = "The birthday film is complete.";
+          showBirthdayFinale();
+        }
+      });
+
+      video.addEventListener("error", () => {
+        const mediaError = video.error;
+        const detail = mediaError && mediaError.message ? ` ${mediaError.message}` : "";
+        status.textContent = `Chapter ${activeChapter} could not be loaded.${detail}`;
+        showPlayButton();
+      });
+    })();
+  </script>
+</body>
+</html>
